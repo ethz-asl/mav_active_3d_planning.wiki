@@ -15,4 +15,7 @@
   * [Results and Monitoring Tools](wiki/Running-and-Evaluating-a-Simulated-Experiment#Results-and-Monitoring-Tools)
 
 **Code Index**
-  * [Module Index](wiki/Module-Index)
+  * [Module Index](wiki/Code-Index)
+  * [Planner Node](wiki/Code-Index#Planner-Node)
+  * [Experiment Nodes](wiki/Code-Index#Experiment-Nodes)
+  
