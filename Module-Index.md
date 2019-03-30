@@ -23,7 +23,7 @@ This index contains a list of all available and default modules. A short descrip
 | Uniform | Expand selected segments with local motion primitives by uniformly sampling the control space, i.e. yaw-rate, ascent/descent angles. |
 | RandomLinear | Expand selected segments by sampling linear trajectories. Can sample yaws, planar or spherical. |
 | MavTrajectoryGeneration | Utilizes the [mav_trajectory_generation](https://github.com/ethz-asl/mav_trajectory_generation) library to create smooth polynomial trajectories. Currently mostly proof of concept, samples random target points as goal selection. |
-| RRT | Extend the trajectory tree by randomly sampling the allowed space and connecting to the closest existing segment. Can crop partially infeasible trajectories to encourage exploration of boundaries. |
+| RRT | Extend the trajectory tree by randomly sampling the allowed space and connecting to the closest existing segment. Can crop partially infeasible trajectories to encourage exploration of boundaries. Uses [nanoflann](#https://github.com/jlblancoc/nanoflann) for knn search. |
 | RRTStar | Based on the RRT generator. Furthermore allows attaching new segments to nearby highest value segments instead of closest ones, rewiring of existing trajectories to increase their value and rewiring of children of the root segment when they are not selected to keep their respective branches alive. |
 
 ## Segment Selectors
