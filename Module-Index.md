@@ -1,16 +1,21 @@
 This index contains a list of all available and default modules. A short description and mention of particular properties/parameters should render an overview and allow for convenient creation of new planners. For implementation details and full list of parameters see source code.
 
-**Module Indices by Type**
-* [Trajectory Generators](#Trajectory_Generators)
-  * [Segment Selectors](#Segment_Selectors)
-  * [Generator Updaters](#Generator_Updaters)
-* [Trajectory Evaluators](#Trajectory_Evaluators)
-  * [Cost Computers](#Cost_Computers)
-  * [Value Computers](#Value_Computers)
-  * [Next Selectors](#Next_Selectors)
-  * [Evaluator Updaters](#Evaluator_Updaters)
-  * [Sensor Models](#Sensor_Models)
-* [Back Trackers](#Back_Trackers)
+**Modules by Type**
+* [Trajectory Generators](#Trajectory-Generators)
+* [Segment Selectors](#Segment-Selectors)
+* [Generator Updaters](#Generator-Updaters)
+* [Trajectory Evaluators](#Trajectory-Evaluators)
+* [Cost Computers](#Cost-Computers)
+* [Value Computers](#Value-Computers)
+* [Next Selectors](#Next-Selectors)
+* [Evaluator Updaters](#Evaluator-Updaters)
+* [Sensor Models](#Sensor-Models)
+* [Back Trackers](#Back-Trackers)
+
+**ROS nodes**
+* [Planner Node](#Planner-Node)
+* [Experiment Nodes](#Experiment-Nodes)
+
 
 ## Trajectory Generators
 | Module | Description |
@@ -73,3 +78,4 @@ This index contains a list of all available and default modules. A short descrip
 
 
 # Experiment Nodes
+
