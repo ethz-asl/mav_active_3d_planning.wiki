@@ -43,36 +43,53 @@ This index contains a list of all available and default modules. A short descrip
 | Module | Description |
 | --- | --- |
 | NaiveEvaluator | Counts the number of unknown voxels visible by a simulated sensor model. |
+| Frontier | Counts the number of frontier voxels (unknown voxels which are next to occupied voxels) visible by a simulated sensor model. |
+| VoxelType | Assign custom gains for all voxels visible by a simulated sensor model. Can discriminate between occupied, free or unknown voxels, within or outside the target bounding volume. |
+| SimpleYawPlanningEvaluator | Samples different orientations by assigning different constant yaws to each trajectory segment. Then uses another evaluator to determine the best orientation and keep it. |
 
 ## Cost Computers
 | Module | Description |
 | --- | --- |
-|  | |
+| SegmentTime | Assigns the execution time of a segment to its cost. |
+| SegmentLength | Use the length of each segment as its cost. |
 
 ## Value Computers
 | Module | Description |
 | --- | --- |
-|  | |
+| LinearValue | Compute the value of a segment as linear combination of its gain and cost. `Value = a * Gain - b * Cost`. |
+| ExponentialDiscount | Discount the gain with an exponential term of the form `Value = Gain * exp(-Cost/scale)`. Can accumulate all gains and costs or only consider a single segment. |
+| AccumulateValue | Accumulate value by adding the value to the value of the parent node. Uses another value computer to evaluate the single segments. |
+| RelativeGain | Computes the value as the fraction of gain and cost `Value = Gain / Cost`. Can accumulate all gains and costs or only consider a single segment. |
 
 ## Next Selectors
 | Module | Description |
 | --- | --- |
-|  | |
+| ImmediateBest | Select the child of the root that has the highest value of all children of the root. |
+| SubsequentBest | Select the child of the root that has the overall highest value segment in its sub-tree. |
 
 ## Evaluator Updaters
 | Module | Description |
 | --- | --- |
-|  | |
+| EvaluatorUpdateNothing | Default evaluator updater. Does not perform any further actions. |
+| EvaluatorResetTree | Clear all segments from the trajectory tree and start from scratch. |
+| UpdateAll | Recompute gain and/or cost and/or value for all segments from scratch. All combinations of the three are possible. |
+| PruneByValue | Remove all segments from the tree that don't match the minimum value. The minimum can be specified in absolute or relative terms. Can check segments individually or also consider their sub-tree. |
+| UpdatePeriodic | Only periodically call a follow-up updater to update the tree. Periodicity can be specified in number of calls or in wait time between updates. |
+| SimulatedSensorUpdater | Updater specific for simulated sensor evaluators. Recomputes the gain of the visible voxels (as they were when the gain was first computed) without ray casting again. Concretely, for the NaiveEvaluator all still unknown voxels are counted, for the Frontier unknown voxels currently next to occupied voxels are counted and for the VoxelType all voxels are reevaluated. |
+| YawPlanningUpdateAdapter | Updater specific for yaw planning evaluators. Allows a follow-up updater to update the gain stored in the currently best orientation. Does not change that orientation. |
+| YawPlanningUpdater | Updater specific for yaw planning evaluators. Uses a follow-up updater to update all orientations and select the new best one. |
 
 ## Sensor Models
 | Module | Description |
 | --- | --- |
-|  | |
+| SimpleRayCaster | Camera model, where the resolution is down-sampled to 1 voxel size at maximum range. Then a ray is cast through every pixel to determine the visible voxels. Timed at 98 +/- 30 ms for a 5m range camera and 10cm voxel size. |
+| IterativeRayCaster | Like the simple ray caster, except that rays start being cast at the range where the distance between two rays reaches a voxel size. This should reduce the number of redundant rays at short distances. Timed at 42 +/- 20 ms for a 5m range camera and 10cm voxel size. |
 
 ## Back Trackers
 | Module | Description |
 | --- | --- |
-|  | |
+| RotateInPlace | When no feasible trajectories can be found, start rotating in place until a feasible trajectory is found. |
+| RotateReverse | Like RoateInPlace, except that executed trajectories are stored on a stack. After a fixed number of rotations, if still no feasible trajectory is found the last executed segment is reversed. |
 
 # Planner Node
 
