@@ -26,3 +26,6 @@ Trajectory generators need to implement the following virtual functions:
 The main planner includes a [voxblox](https://github.com/ethz-asl/voxblox) server, which is updated from a separate voxblox node and contains all information about the environment. 
 The server is made available to the trajectory generator and evaluator for constraint satisfaction, gain computation and more.
 
+## Trajectory Tree
+The underlying data structure is a tree of trajectory segments. All child segments are owned by their immediate parent, the root segment is owned by the planner node.
+
