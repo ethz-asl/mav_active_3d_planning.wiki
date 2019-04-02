@@ -1,12 +1,12 @@
 **Planner Structure**
-  * [Main Planner](wiki/Planner-Structure#Main-Planner)
+  * [Main Planner](Planner-Structure#Main-Planner)
   * [Trajectory Generator](wiki/Planner-Structure#Trajectory-Generator)
   * [Trajectory Evaluator](wiki/Planner-Structure#Trajectory-Evaluator)
   * [Voxblox Server](wiki/Planner-Structure#Voxblox-Server)
   * [Trajectory Tree](wiki/Planner-Structure#Trajectory-Tree)
 
 **Planner Design Framework**
-  * [Modular Configuration](wiki/Planner-Design-Framework#Modular-Configuration)
+  * [Modular Configuration](Planner-Design-Framework#Modular-Configuration)
   * [Building Planners](wiki/Planner-Design-Framework#Building-Planners)
   * [Contributing Custom Modules](wiki/Planner-Design-Framework#Contributing-Custom-Modules)
 
