@@ -42,9 +42,9 @@ This index contains a list of all available and default modules. A short descrip
 ## Trajectory Evaluators
 | Module | Description |
 | --- | --- |
-| NaiveEvaluator | Counts the number of unknown voxels visible by a simulated sensor model. |
-| Frontier | Counts the number of frontier voxels (unknown voxels which are next to occupied voxels) visible by a simulated sensor model. |
-| VoxelType | Assign custom gains for all voxels visible by a simulated sensor model. Can discriminate between occupied, free or unknown voxels, within or outside the target bounding volume. |
+| NaiveEvaluator | Based on the SimulatedSensorEvaluator. Counts the number of unknown voxels visible by a simulated sensor model. |
+| FrontierEvaluator | Based on the SimulatedSensorEvaluator. Counts the number of frontier voxels (unknown voxels which are next to occupied voxels) visible by a simulated sensor model. |
+| VoxelTypeEvaluator | Based on the SimulatedSensorEvaluator. Assign custom gains for all voxels visible by a simulated sensor model. Can discriminate between occupied, free or unknown voxels, within or outside the target bounding volume. |
 | SimpleYawPlanningEvaluator | Samples different orientations by assigning different constant yaws to each trajectory segment. Then uses another evaluator to determine the best orientation and keep it. |
 
 ## Cost Computers
@@ -92,6 +92,24 @@ This index contains a list of all available and default modules. A short descrip
 | RotateReverse | Like RoateInPlace, except that executed trajectories are stored on a stack. After a fixed number of rotations, if still no feasible trajectory is found the last executed segment is reversed. |
 
 # Planner Node
+The planner node runs the main loop and houses the other modules (todo: specify more, img)
+
+## Planner Execution Mode
+The planner node has 5 parameters, which can be used to set the behavior of the main loop (expansion/execution policy): 
+* **max_new_segments:** Limit the number of segments that are expanded between execution steps to this number (e.g. to keep the tree small for reduced update costs).
+* **min_new_segments:** Continue expanding until this amount of segments is added to the tree .
+* **max_new_tries:** Limit the number of expansion tries to guarantee the planner continues at some point.
+* **min_new_tries:** This minimum amount of expansions must be attempted before continuing with segment execution. 
+* **min_new_value:** Continue expanding until there is at least one segment in the tree that exceeds this minimum value.
+
+The planner will execute the next segment once the end point is reached and all additional conditions are satisfied. Parameters that are set to 0.0 will be ignored. Default for all parameters is 0.0.
+
+The hierarchy of the conditions is as follows:
+1. `max_new_tries`: After this number of expansion tries, execution of the next segment is forced regardless of any other conditions. 
+2. `min_new_segments`, `min_new_tries`, `min_new_value`: Execution only continues when all these conditions are met.
+3. `max_new_segments`: If the maximum number of new segments is found and the `min_new_value` condition is met, no further segments will be expanded (i.e. the planner goes to sleep until the current segment is finished).
+
+Whenever a condition is set, setting `max_new_tries` is recommended to prevent the planner from getting stuck when no new segments can be found.
 
 
 # Experiment Nodes
