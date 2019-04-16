@@ -67,13 +67,13 @@ protected:
 
     // make the module configurable through the factory (required by Module class)
     void setupFromParamMap(Module::ParamMap *param_map){
+        // Make sure to propagate the setup through the inheritance chain
+        ModuleBase::setupFromParamMap(param_map);
+
         int my_param_default = 1;
         
          // Use the utility function of Module to set params
         setParam<int>(param_map, "my_param", &p_my_param_, my_param_default); 
-
-        // Make sure to propagate the setup through the inheritance chain
-        ModuleBase::setupFromParamMap(param_map);
     }
 
     // guarantee that parameters fulfill required constraints (optional by Module class)
@@ -100,7 +100,7 @@ If your module uses other modules, e.g. to be used in a chain of decorators, ada
 class MyDecoratorModule : public ModuleBase {
 public:
     bool moduleBasePureVirtualFunction(TrajectorySegment *root){
-        // pass the request down the chain
+        // passing the request down the chain
         return following_module->moduleBasePureVirtualFunction(root);
     }
 
@@ -110,7 +110,7 @@ protected:
         std::string args;   // the module args need to be specifiable
         std::string param_ns = (*param_map)["param_namespace"]; // default extends the parent namespace
         setParam<std::string>(param_map, "following_module_args", &args, param_ns + "/following_module");
-        following_module_ = ModuleFactory::Instance()->createModuleBase(args, verbose_modules_, parent_);
+        following_module_ = ModuleFactory::Instance()->createModule<ModuleBase>(args, verbose_modules_);
     }
 
     // Modules are unique_ptrs
@@ -120,4 +120,4 @@ protected:
 
 * **Add some doc..?**
 
-For inspiration maybe look through some of the default modules.
+For inspiration look through some of the default modules.
