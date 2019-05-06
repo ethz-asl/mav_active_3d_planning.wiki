@@ -25,7 +25,7 @@ This index contains a list of all available and default modules. A short descrip
 | MavTrajectoryGeneration | Utilizes the [mav_trajectory_generation](https://github.com/ethz-asl/mav_trajectory_generation) library to create smooth polynomial trajectories. Currently mostly proof of concept, samples random target points as goal selection. |
 | RRT | Extend the trajectory tree by randomly sampling the allowed space and connecting to the closest existing segment. Can crop partially infeasible trajectories to encourage exploration of boundaries. Uses [nanoflann](#https://github.com/jlblancoc/nanoflann) for knn search. |
 | RRTStar | Based on the RRT generator. Furthermore allows attaching new segments to nearby highest value segments instead of closest ones, rewiring of existing trajectories to increase their value and rewiring of children of the root segment when they are not selected to keep their respective branches alive. |
-| FeasibleRRT, FeasibleRRTStar | Implementations of the RRT and RRTStar generator, where the proposed trajectories are linear segments with 0 velocity at the end points that satisfy the system constraints. |
+| FeasibleRRT, FeasibleRRTStar | Implementations of the RRT and RRTStar generator, that use the mav\_trajectory\_generation library to create trajectories with smooth derivatives. |
 
 ## Segment Selectors
 | Module | Description |
@@ -92,6 +92,7 @@ This index contains a list of all available and default modules. A short descrip
 | --- | --- |
 | RotateInPlace | When no feasible trajectories can be found, start rotating in place until a feasible trajectory is found. |
 | RotateReverse | Like RoateInPlace, except that executed trajectories are stored on a stack. After a fixed number of rotations, if still no feasible trajectory is found the last executed segment is reversed. |
+| FeasibleRotateReverse | Like RotateReverse, but uses the mav\_trajectory\_generation library to generate trajectories with smooth derivatives. |
 
 # Planner Node
 The planner node runs the main loop and houses the other modules (todo: specify more, img)
