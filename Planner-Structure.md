@@ -1,5 +1,11 @@
 In this repository we propose a framework for sampling based receding horizon planning. For this purpose we provide a common scaffolding that structures all planners. A planner consists of 4 essential ingredients:
 
+![high_level_planner_structure](https://user-images.githubusercontent.com/36043993/58553126-63648680-8214-11e9-9734-99b2b2ba7deb.png)
+High level modular structure of a planner.
+
+![low_level_planner_structure](https://user-images.githubusercontent.com/36043993/58553159-78d9b080-8214-11e9-95ea-1894cb5fbbb3.png)
+Optional low level structure of the core components, white operations can be delegated to corresponding modules.
+
 ## Main Planner
 This is the master node containing the 3 other classes as members. In a receding horizon fashion, a tree of possible trajectory segments is continuously expanded and expected costs and gains are computed. 
 Once the current trajectory segment has finished executing, the next best adjacent segment is published and the trajectory tree updated. Furthermore, the main planner contains a backtracker, which tells the planner what to do in case it gets stuck somewhere.
