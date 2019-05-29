@@ -1,4 +1,4 @@
-In this repository we propose a framework for sampling based receding horizon planning. For this purpose we provide a common scaffolding that structures all planners. A planner consists of 4 essential ingredients:
+In this repository we propose a framework for sampling based receding horizon planning. For this purpose we provide a common scaffolding that structures all planners. A planner consists of 4 essential ingredients. The planner structure is depicted and further described below.
 
 ![high_level_planner_structure](https://user-images.githubusercontent.com/36043993/58553126-63648680-8214-11e9-9734-99b2b2ba7deb.png)
 High level modular structure of a planner.
