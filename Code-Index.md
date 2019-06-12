@@ -117,3 +117,15 @@ Whenever a condition is set, setting `max_new_tries` is recommended to prevent t
 
 # Experiment Nodes
 
+## eval\_data\_node
+This node manages correct simulation setup and records raw data into a newly generated folder.
+
+## eval\_plotting\_node
+This node manages evaluation of the raw data created by the eval\_data\_node. 
+
+## eval\_voxblox\_node
+This node is a c++ encapsulation for evaluation of the saved voxblox maps and is called by the eval\_plotting\_node during evaluation.
+
+## gps\_odometry\_simulator
+Produces a random walk pose offset to model state estimation uncertainty.
+
