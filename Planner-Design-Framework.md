@@ -76,14 +76,14 @@ protected:
         setParam<int>(param_map, "my_param", &p_my_param_, my_param_default); 
     }
 
-    // guarantee that parameters fulfill required constraints (optional by Module class)
+    // guarantee parameters fulfill required constraints (optional by Module class)
     bool checkParamsValid(std::string *error_message) {
         if (p_my_param <= 0) {
             *error_message = "my_param expected > 0";
             return false;
         }
 
-        // Make sure to propagate the validation check through the inheritance chain
+        // Make sure to propagate validation checks through the inheritance chain
         return ModuleBase::checkParamsValid(error_message);
     }
 
@@ -91,7 +91,7 @@ protected:
     int p_my_param_;
 };
 
-// make sure the registration is initialized with a unique name (i.e. the name of the class)
+// Initialize registration with a unique name (i.e. the name of the class)
 ModuleFactory::Registration<MyModule> MyModule::registration("MyModule");
 
 ```
@@ -118,6 +118,6 @@ protected:
 };
 ```
 
-* **Add some doc..?**
+* **Add some documentation**
 
-For inspiration look through some of the default modules.
+Please make sure the code and all parameters are human readable. Also add new modules to the [Code Index](https://github.com/ethz-asl/mav_active_3d_planning/wiki/Code-Index) of the repo with a brief description. For inspiration consider looking through some of the default modules.
