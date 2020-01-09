@@ -40,7 +40,7 @@ evaluator_updater:
       ...
 ```
 
-## Contributing Custom Modules
+## Adding Custom Modules
 Custom implementations for all module types can easily be added to the framework. Custom modules inherit from a base module type that specifies the interface with other classes. All base types inherit from the `Module` class, which contains utilities to configure and build modules through the `ModuleFactory`. To create a custom module follow these steps:
 
 * **Create your module class** 
@@ -49,19 +49,16 @@ All module classes should be organized as follows:
 ```c++
 class MyModule : public ModuleBase {
 public:
+    // default constructor with an associated planner interface
+    MyModule(PlannerI &planner);
+
     // override virtual functions of the base class
     bool moduleBasePureVirtualFunction(TrajectorySegment *root){
         /* do some magic here */
         return success;
     }
 
-protected:
-    // All modules need to be friends of the ModuleFactory to allow creation and setup
-    friend ModuleFactory;
-
-    // protected default constructor
-    MyModule() {}
-    
+protected:    
     // Statically register the module to the factory so that it can be constructed
     static ModuleFactory::Registration<MyModule> registration;
 
@@ -121,3 +118,30 @@ protected:
 * **Add some documentation**
 
 Please make sure the code and all parameters are human readable. Also add new modules to the [Code Index](https://github.com/ethz-asl/mav_active_3d_planning/wiki/Code-Index) of the repo with a brief description. For inspiration consider looking through some of the default modules.
+
+## Adding Custom Packages
+If your new modules do not seem to fit with any of the existing packages, other dependencies are required or you want to deploy the planner in a specific application, consider grouping them into a separate package.
+
+* **Hint:** if the package consists only of additional modules that are to be used from other packages, add a short initialization function that prevents the linker from 'optimizing the package away', since the application will not explicitly depend on it.
+
+Add a short my_module_package/initialization/my_module_package.h/cpp:
+```
+namespace active_3d_planning {
+    namespace initialize {
+        // force the linker to include this lib
+        void my_module_package();
+    } // namespace initialize
+} // namespace active_3d_planning
+```
+
+In app_my_cool_application call the initialization function of all module-only-packages to register them to the factory:
+```
+active_3d_planning::initialize::mav_package();
+active_3d_planning::initialize::voxblox_package();
+active_3d_planning::initialize::my_module_package();
+
+// instantiate and run planner ...
+```
+
+* **Add some documentation**
+Add a short description of the package in the readme and add dependencies.
