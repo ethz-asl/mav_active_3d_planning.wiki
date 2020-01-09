@@ -125,7 +125,7 @@ If your new modules do not seem to fit with any of the existing packages, other 
 * **Hint:** if the package consists only of additional modules that are to be used from other packages, add a short initialization function that prevents the linker from 'optimizing the package away', since the application will not explicitly depend on it.
 
 Add a short my_module_package/initialization/my_module_package.h/cpp:
-```
+```c++
 namespace active_3d_planning {
     namespace initialize {
         // force the linker to include this lib
@@ -135,13 +135,14 @@ namespace active_3d_planning {
 ```
 
 In app_my_cool_application call the initialization function of all module-only-packages to register them to the factory:
-```
+```c++
 active_3d_planning::initialize::mav_package();
 active_3d_planning::initialize::voxblox_package();
 active_3d_planning::initialize::my_module_package();
 
-// instantiate and run planner ...
+// instantiate and run the planner ...
 ```
 
 * **Add some documentation**
+
 Add a short description of the package in the readme and add dependencies.
