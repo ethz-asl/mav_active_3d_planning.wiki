@@ -1,4 +1,4 @@
-Welcome to the asldoc-2018-ma-schmid wiki! 
+Welcome to the mav_active_3d_planning wiki!
 
 Please find more information in the following wiki-pages:
 
@@ -12,7 +12,8 @@ Please find more information in the following wiki-pages:
 **Planner Design Framework**
   * [Modular Configuration](Planner-Design-Framework#Modular-Configuration)
   * [Building Planners](Planner-Design-Framework#Building-Planners)
-  * [Contributing Custom Modules](Planner-Design-Framework#Contributing-Custom-Modules)
+  * [Adding Custom Modules](Planner-Design-Framework#Adding-Custom-Modules)
+  * [Adding Custom Packages](Planner-Design-Framework#Adding-Custom-Packages)
 
 **Running and Evaluating a Simulated Experiment**
   * [Simulation Framework](Running-and-Evaluating-a-Simulated-Experiment#Simulation-Framework)
