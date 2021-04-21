@@ -72,8 +72,8 @@ This index contains a list of all available and default modules. A short descrip
 ## Evaluator Updaters
 | Module | Description |
 | --- | --- |
-| EvaluatorUpdateNothing | Default evaluator updater. Does not perform any further actions. |
-| EvaluatorResetTree | Clear all segments from the trajectory tree and start from scratch. |
+| UpdateNothing | Default evaluator updater. Does not perform any further actions. |
+| ResetTree | Clear all segments from the trajectory tree and start from scratch. |
 | UpdateAll | Recompute gain and/or cost and/or value for all segments from scratch. All combinations of the three are possible. |
 | PruneByValue | Remove all segments from the tree that don't match the minimum value. The minimum can be specified in absolute or relative terms. Can check segments individually or also consider their sub-tree. |
 | UpdatePeriodic | Only periodically call a follow-up updater to update the tree. Periodicity can be specified in number of calls or in wait time between updates. |
